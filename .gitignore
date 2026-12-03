@@ -19,6 +19,9 @@
 
 # production
 /build
+/dist/
+/.wrangler/
+/.cloudflare/
 
 # misc
 .DS_Store

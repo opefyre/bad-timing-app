@@ -44,7 +44,7 @@ export default function EventForm({ onSubmit, isLoading, initialData }: Props) {
   const locationBox = useRef<HTMLDivElement>(null);
 
   const [eventKind, setEventKind] = useState<EventKind>(initialData?.eventKind ?? 'meetup');
-  const [dateTime, setDateTime] = useState(initialData?.dateTime ?? defaultLocalDateTime());
+  const [dateTime, setDateTime] = useState(initialData?.dateTime ?? '');
   const [duration, setDuration] = useState(initialData?.durationMinutes ?? 90);
   const [isOutdoor, setIsOutdoor] = useState(initialData?.isOutdoor ?? false);
   const [venueName, setVenueName] = useState(initialData?.venue.name ?? '');
@@ -64,6 +64,12 @@ export default function EventForm({ onSubmit, isLoading, initialData }: Props) {
   const [tvOpen, setTvOpen] = useState(false);
   const [tvBusy, setTvBusy] = useState(false);
   const tvBox = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // The server cannot know the browser's timezone. Set the default once after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDateTime((current) => current || defaultLocalDateTime());
+  }, []);
 
   useEffect(() => {
     const handler = (event: PointerEvent) => {
@@ -318,7 +324,15 @@ export default function EventForm({ onSubmit, isLoading, initialData }: Props) {
         <div className="form-grid two no-top-margin">
           <div className="field-stack">
             <label className="field-label">Start</label>
-            <StartPicker value={dateTime} onChange={setDateTime} />
+            {dateTime ? (
+              <StartPicker value={dateTime} onChange={setDateTime} />
+            ) : (
+              <div className="custom-picker">
+                <button type="button" className="picker-trigger" disabled>
+                  <span>Choose date and time</span><b aria-hidden="true">▾</b>
+                </button>
+              </div>
+            )}
           </div>
           <div className="field-stack">
             <label className="field-label">Duration</label>

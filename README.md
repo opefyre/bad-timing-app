@@ -4,6 +4,21 @@
 
 Extends the working v2 pixel app: the map, draggable pin, geolocation button, custom date/time and duration pickers, logo, and organiser intent controls are preserved. The main change is a substantially broader, evidence-aware public-data engine.
 
+## Cloudflare deployment
+
+The live app runs as the `bad-timing-app` Worker in the Abolfazl73 account, with `badtiming.abosh.io` attached in Cloudflare. The checked-in Vite and Wrangler configuration builds both browser and server code. Existing Next.js commands remain available.
+
+```sh
+npm ci
+npm run check
+npm run build:cloudflare
+npx wrangler deploy --keep-vars --profile abosh-abolfazl73
+```
+
+Use the separate Cloudflare authentication profile. Do not overwrite another account's default login. Production credentials stay in the Worker's secret bindings; do not copy them into the repository. `keep_vars` preserves existing variables, and Wrangler preserves secret bindings. Leave the existing custom domain attached; this configuration does not manage DNS.
+
+For a local production check, run `npx wrangler dev --local` after the Cloudflare build. The generated `dist/` and `.wrangler/` folders are disposable. Restore dependencies with `npm ci`; retain the package lock and build configuration.
+
 ## Start
 
 Use **Node.js 22 LTS** and a fresh install on your own operating system. Do not copy `node_modules` from a Mac to Linux.
